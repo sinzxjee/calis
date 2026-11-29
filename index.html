@@ -5,10 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f5ef">
   <title>Calis — Nhật ký tập luyện</title>
+  <link rel="manifest" href="./manifest.webmanifest?v=69e179d7f740">
+  <link rel="icon" href="./static/icon-512.png?v=ecb5b77cb6d8" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./static/style.css?v=9be435759020">
+  <link rel="stylesheet" href="./static/style.css?v=571406ef0a1b">
 </head>
 <body>
   <div class="app-shell">
@@ -16,6 +18,8 @@
       <a class="brand" href="#top" aria-label="Calis trang chủ"><span class="brand-mark">C</span><span>calis<span class="brand-dot">.</span></span></a>
       <span class="top-note"><span class="status-dot"></span> TẬP LUYỆN TẠI NHÀ</span>
       <nav class="desktop-nav" aria-label="Điều hướng chính"><a href="#workouts">Lịch tập</a><a href="#log-form">Nhật ký</a><a href="#progress">Tiến độ</a></nav>
+      <span id="connection-status" class="connection-status" role="status">Đang kết nối</span>
+      <button id="install-app" class="install-app" type="button" hidden>Cài app</button>
       <span class="week-label">TUẦN 01</span>
     </header>
 
@@ -30,6 +34,11 @@
           <article class="stat-card stat-main"><div class="stat-label">BUỔI ĐÃ HOÀN THÀNH</div><div class="stat-number"><strong id="week-count">0</strong><span>/ 3</span></div><div class="progress-track"><span id="week-progress"></span></div><div class="stat-foot"><span id="week-caption">Mỗi buổi là một bước tiến.</span></div></article>
           <article class="stat-card"><div class="stat-label">THỜI GIAN TẬP</div><div class="stat-number"><strong id="week-minutes">0</strong><span>phút</span></div><div class="stat-foot"><span>Tính trong tuần này</span></div></article>
         </div>
+        <section class="weekly-chart-card" aria-labelledby="weekly-chart-title">
+          <div class="chart-heading"><div><h2 id="weekly-chart-title">Nhịp tập 8 tuần</h2><p>Số buổi và phút tập đã ghi trong nhật ký</p></div><span id="chart-period"></span></div>
+          <div id="week-chart" class="week-chart" role="list" aria-label="Biểu đồ hoạt động tám tuần gần nhất"></div>
+          <p id="chart-summary" class="chart-summary" aria-live="polite"></p>
+        </section>
       </section>
 
       <section class="plan-section" id="workouts">
@@ -39,6 +48,10 @@
           <div class="workout-clock-info"><span class="timer-kicker">THỜI GIAN BUỔI TẬP</span><time id="workout-clock">00:00</time><span id="workout-clock-status" role="status">Chưa bắt đầu</span></div>
           <div class="timer-controls"><button id="workout-toggle" class="timer-primary" type="button">Bắt đầu</button><button id="workout-finish" type="button" disabled>Kết thúc buổi</button><button id="workout-reset" type="button" aria-label="Đặt lại đồng hồ buổi tập" title="Đặt lại">Đặt lại</button></div>
         </div>
+        <section class="plan-tools" aria-label="Quản lý phiên bản giáo án">
+          <div><strong>Giáo án phiên bản <span id="plan-version">1</span></strong><p id="plan-status">Bạn có thể dán điều chỉnh từ phản hồi trong chat để áp dụng và lưu lịch sử.</p></div>
+          <div class="plan-tool-actions"><button id="plan-import-open" type="button">Nhập điều chỉnh</button><button id="plan-history-open" type="button">Lịch sử giáo án</button></div>
+        </section>
         <div class="plan-grid">
           <article class="plan-card is-active" id="session-a" data-session-card="A" role="tabpanel" aria-labelledby="tab-a"><div class="plan-top"><span class="session-tag">BUỔI A</span><span class="plan-time">18–20 PHÚT</span></div><h3>Nền tảng toàn thân</h3><p class="session-intro">Tập đẩy, đứng lên từ ghế và bắp chân.</p><div class="exercise-list">
             <button class="exercise-button" type="button" data-exercise="wall-pushup"><span class="exercise-thumb"><img src="https://img.youtube.com/vi/5NPvv40gd3Q/mqdefault.jpg" alt="Minh họa chống đẩy tường" loading="lazy" decoding="async" width="112" height="72"><i>▶</i></span><span class="exercise-copy"><strong>Chống đẩy tường</strong><small>2 hiệp × 6–8 lần · nghỉ 45–60 giây</small></span><span class="exercise-open">Xem ↗</span></button>
@@ -57,7 +70,9 @@
           </div><div class="plan-foot">NHẸ NHÀNG · TỰ CHỌN NHỊP ĐỘ</div></article>
         </div>
         <p class="plan-caution">Chọn thứ tự A, B, C theo lịch của bạn và nghỉ ít nhất một ngày giữa buổi nếu thuận tiện. Ghế phải chắc, không bánh xe và đặt trên sàn không trơn. Bỏ qua động tác nào gây đau hoặc làm đau tăng.</p>
-        <dialog id="exercise-dialog" class="exercise-dialog" aria-labelledby="exercise-title"><div class="dialog-head"><span class="dialog-kicker">HƯỚNG DẪN ĐỘNG TÁC</span><button type="button" class="dialog-close" aria-label="Đóng">×</button></div><div class="dialog-content"><div class="dialog-media"><img id="exercise-image" src="" alt=""><p class="video-caption">CLIP MINH HỌA · KHOẢNG 30 GIÂY</p><div id="exercise-video"></div></div><div class="dialog-info"><span id="exercise-tag" class="session-tag">BEGINNER</span><h3 id="exercise-title"></h3><p id="exercise-dose" class="exercise-dose"></p><section class="exercise-timer" aria-label="Đồng hồ động tác"><div class="exercise-timer-reading"><span class="timer-kicker">ĐỒNG HỒ ĐỘNG TÁC</span><time id="exercise-clock">00:00</time></div><label for="exercise-timer-target">Đếm ngược (giây)<input id="exercise-timer-target" type="number" min="5" max="900" step="5" inputmode="numeric" placeholder="Để trống để bấm giờ lên"></label><div class="timer-controls movement-controls"><button id="exercise-timer-toggle" class="timer-primary" type="button">Bắt đầu</button><button id="exercise-rest" type="button">Nghỉ 45 giây</button><button id="exercise-timer-reset" type="button">Đặt lại</button></div><p id="exercise-clock-status" role="status">Để trống thời lượng để bấm giờ lên.</p></section><ol id="exercise-steps" class="exercise-steps"></ol><p id="exercise-caution" class="exercise-caution"></p><a id="exercise-source" class="exercise-source" href="#" target="_blank" rel="noopener noreferrer">Mở video hướng dẫn ↗</a></div></div></dialog>
+        <dialog id="exercise-dialog" class="exercise-dialog" aria-labelledby="exercise-title"><div class="dialog-head"><span class="dialog-kicker">HƯỚNG DẪN ĐỘNG TÁC</span><button type="button" class="dialog-close" aria-label="Đóng">×</button></div><div class="dialog-content"><div class="dialog-media"><img id="exercise-image" src="" alt=""><p class="video-caption">CLIP MINH HỌA · KHOẢNG 30 GIÂY</p><div id="exercise-video"></div></div><div class="dialog-info"><span id="exercise-tag" class="session-tag">BEGINNER</span><h3 id="exercise-title"></h3><p id="exercise-dose" class="exercise-dose"></p><section class="exercise-timer" aria-label="Đồng hồ động tác"><div class="exercise-timer-reading"><span class="timer-kicker">ĐỒNG HỒ ĐỘNG TÁC</span><time id="exercise-clock">00:00</time></div><label for="exercise-timer-target">Đếm ngược (giây)<input id="exercise-timer-target" type="number" min="5" max="900" step="5" inputmode="numeric" placeholder="Để trống để bấm giờ lên"></label><div class="timer-controls movement-controls"><button id="exercise-timer-toggle" class="timer-primary" type="button">Bắt đầu</button><button id="exercise-rest" type="button">Nghỉ 45 giây</button><button id="exercise-timer-reset" type="button">Đặt lại</button></div><p id="exercise-clock-status" role="status">Để trống thời lượng để bấm giờ lên.</p></section><section class="set-tracker" aria-labelledby="set-tracker-title"><div class="set-tracker-heading"><h4 id="set-tracker-title">Ghi từng hiệp</h4><span id="set-progress">0 / 2 hiệp</span></div><label for="set-reps">Số lần hoàn thành<input id="set-reps" type="number" min="1" max="1000" inputmode="numeric" placeholder="Nhập số lần"></label><div class="set-tracker-actions"><button id="set-log" class="timer-primary" type="button">Ghi hiệp</button><button id="set-rest" type="button">Nghỉ 45 giây</button></div><ol id="set-list" aria-live="polite"></ol></section><ol id="exercise-steps" class="exercise-steps"></ol><p id="exercise-caution" class="exercise-caution"></p><a id="exercise-source" class="exercise-source" href="#" target="_blank" rel="noopener noreferrer">Mở video hướng dẫn ↗</a></div></div></dialog>
+        <dialog id="plan-import-dialog" class="utility-dialog" aria-labelledby="plan-import-title"><div class="dialog-head"><span class="dialog-kicker">CẬP NHẬT SAU PHẢN HỒI</span><button class="dialog-close" type="button" data-close-dialog="plan-import-dialog" aria-label="Đóng">×</button></div><div class="utility-dialog-body"><h2 id="plan-import-title">Nhập giáo án mới</h2><p>Sau khi gửi báo cáo vào chat, yêu cầu trả về JSON theo mẫu bên dưới, rồi dán vào đây. Chỉ các buổi có trong JSON sẽ được cập nhật.</p><label for="plan-json">JSON điều chỉnh<textarea id="plan-json" rows="10" spellcheck="false" placeholder='{"sessions":{"A":{"title":"Nền tảng toàn thân","intro":"...","exercises":[{"id":"wall-pushup","dose":"2 hiệp × 6 lần"}]}}}'></textarea></label><details><summary>Xem các mã bài tập có thể dùng</summary><p id="plan-exercise-ids" class="exercise-id-list"></p></details><div class="utility-dialog-actions"><button id="plan-apply" class="timer-primary" type="button">Áp dụng và lưu phiên bản</button><p id="plan-import-status" role="status"></p></div></div></dialog>
+        <dialog id="plan-history-dialog" class="utility-dialog" aria-labelledby="plan-history-title"><div class="dialog-head"><span class="dialog-kicker">CÁC LẦN ĐIỀU CHỈNH</span><button class="dialog-close" type="button" data-close-dialog="plan-history-dialog" aria-label="Đóng">×</button></div><div class="utility-dialog-body"><h2 id="plan-history-title">Lịch sử giáo án</h2><ol id="plan-history-list" class="plan-history-list"></ol></div></dialog>
       </section>
 
       <section class="log-layout" id="log-form">
@@ -74,9 +89,9 @@
         </form>
       </section>
 
-      <section class="history-section" id="history-section"><div class="section-kicker"><span>04 — NHỮNG BUỔI ĐÃ QUA</span><span class="muted" id="history-count">0 BUỔI</span></div><div id="history-list" class="history-list"></div></section>
+      <section class="history-section" id="history-section"><div class="section-kicker"><span>04 — NHỮNG BUỔI ĐÃ QUA</span><span class="muted" id="history-count">0 BUỔI</span></div><div class="backup-tools"><p>Sao lưu để chuyển nhật ký và giáo án sang thiết bị khác. Dữ liệu hiện chỉ nằm trong trình duyệt này.</p><div><button id="export-backup" type="button">Tải bản sao lưu JSON</button><button id="import-backup" type="button">Nhập bản sao lưu</button><input id="backup-file" type="file" accept="application/json,.json" hidden></div><span id="backup-status" role="status"></span></div><div id="history-list" class="history-list"></div></section>
 
-      <section class="share-card"><div class="share-symbol">↗</div><div><div class="share-label">CẬP NHẬT SAU MỖI BUỔI</div><h2>Gửi báo cáo<br><em>để chỉnh buổi tiếp.</em></h2><p>Sau khi lưu buổi tập, nhấn “Báo cáo” ngay trong nhật ký. Sao chép nội dung và dán vào cuộc trò chuyện này để cùng điều chỉnh buổi kế tiếp.</p></div><button id="share-button" class="share-button" type="button">Tạo báo cáo mới nhất <span>→</span></button></section>
+      <section class="share-card"><div class="share-symbol">↗</div><div><div class="share-label">CẬP NHẬT SAU MỖI BUỔI</div><h2>Gửi báo cáo<br><em>để chỉnh buổi tiếp.</em></h2><p>Sau khi lưu, nhấn “Báo cáo” rồi dán vào cuộc trò chuyện. Nếu chat đề xuất lịch mới, dán JSON trả về trong mục “Nhập điều chỉnh” để lưu phiên bản và xem lại lịch sử.</p></div><button id="share-button" class="share-button" type="button">Tạo báo cáo mới nhất <span>→</span></button></section>
       <div id="share-output" class="share-output" hidden><div class="output-head"><span>BÁO CÁO BUỔI TẬP</span><button id="copy-button" type="button">Sao chép</button></div><textarea id="share-message" rows="8" readonly></textarea><p id="copy-status" aria-live="polite"></p></div>
     </main>
 
@@ -86,7 +101,7 @@
     <a class="is-current" href="#workouts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-7"/></svg><span>Kế hoạch</span></a>
     <a href="#log-form"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Ghi buổi</span></a>
     <a href="#history-section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span>Lịch sử</span></a>
-  </nav>  <script src="./static/app.js?v=5b1c869028e6"></script>
+  </nav>  <script src="./static/app.js?v=92db5bc190af"></script>
 </body>
 </html>
 

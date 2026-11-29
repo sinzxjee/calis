@@ -4,7 +4,7 @@ import json
 import os
 from datetime import datetime
 from pathlib import Path
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, jsonify, render_template, request, send_from_directory
 
 ROOT = Path(__file__).resolve().parent
 DATA_FILE = ROOT / "workouts.json"
@@ -27,6 +27,16 @@ def save_workouts(items):
 @app.get("/")
 def home():
     return render_template("index.html")
+
+
+@app.get("/manifest.webmanifest")
+def manifest():
+    return send_from_directory(ROOT / "static", "manifest.webmanifest", mimetype="application/manifest+json")
+
+
+@app.get("/sw.js")
+def service_worker():
+    return send_from_directory(ROOT, "sw.js", mimetype="application/javascript")
 
 
 @app.get("/api/workouts")
@@ -94,3 +104,4 @@ def chat_update():
 
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=int(os.environ.get("PORT", "5000")), debug=False)
+

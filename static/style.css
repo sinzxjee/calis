@@ -130,4 +130,87 @@ button,a,select{touch-action:manipulation}
   .exercise-open{font-size:10px}
 }
 
+/* Weekly history, plan revisions, set logging, backup and installable app */
+.weekly-chart-card{margin-top:12px;padding:16px 18px;border:1px solid var(--line);background:#fff}
+.chart-heading{display:flex;justify-content:space-between;align-items:start;gap:12px}
+.chart-heading h2{margin:0;color:var(--ink);font:500 18px/1.2 var(--serif)}
+.chart-heading p{margin:5px 0 0;color:var(--muted);font-size:11px;line-height:1.45}
+#chart-period{color:#738071;font-size:10px;white-space:nowrap}
+.week-chart{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;align-items:end;min-height:118px;margin-top:14px}
+.week-column{display:grid;grid-template-rows:16px 66px auto 14px;justify-items:center;align-items:end;gap:4px;min-width:0;color:#7b877c}
+.week-column-total{font-size:10px;font-weight:700;color:#526350}
+.week-column-track{width:min(24px,70%);height:100%;display:flex;align-items:end;overflow:hidden;border-radius:5px 5px 2px 2px;background:#f0f2ec}
+.week-column-track span{display:block;width:100%;min-height:4px;border-radius:5px 5px 2px 2px;background:#bdcbb7}
+.week-column.is-current .week-column-track span{background:var(--deep)}
+.week-column-label{font-size:9px;white-space:nowrap}
+.week-column small{font-size:9px;color:#829083}
+.week-column.is-current .week-column-label{font-weight:750;color:var(--deep)}
+.chart-summary{margin:11px 0 0;padding-top:9px;border-top:1px solid #edf0ea;color:#627064;font-size:11px;line-height:1.4}
+.plan-tools{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 14px;padding:13px 15px;border:1px solid #dce3d8;background:#edf1e9}
+.plan-tools strong{font-size:12px;color:#304d3c}
+.plan-tools p{margin:4px 0 0;color:#657267;font-size:11px;line-height:1.45}
+.plan-tool-actions{display:flex;gap:7px;flex-wrap:wrap}
+.plan-tool-actions button,.backup-tools button{min-height:44px;padding:0 12px;border:1px solid #cbd6c7;background:#fff;color:#3e5740;font:650 11px var(--sans);cursor:pointer}
+.plan-tool-actions button:hover,.backup-tools button:hover{background:#e4ecdf;border-color:#9cac94}
+.utility-dialog{position:fixed;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:min(620px,calc(100vw - 28px));max-height:88vh;margin:0;padding:0;border:0;background:#f7f8f4;color:var(--ink);box-shadow:0 24px 90px #0f1c1770;overflow:auto}
+.utility-dialog::backdrop{background:#101a15b3;backdrop-filter:blur(3px)}
+.utility-dialog-body{padding:20px}
+.utility-dialog-body h2{margin:0 0 8px;font:500 26px/1.15 var(--serif)}
+.utility-dialog-body>p{margin:0 0 14px;color:#5d6c60;font-size:13px;line-height:1.5}
+.utility-dialog-body>label{display:grid;gap:7px;color:#435745;font-size:12px;font-weight:700}
+#plan-json{width:100%;min-height:190px;padding:12px;border:1px solid #cbd6c7;background:#fff;color:#263b2b;font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;resize:vertical}
+.utility-dialog details{margin:12px 0;color:#59695d;font-size:12px}
+.utility-dialog summary{min-height:40px;display:flex;align-items:center;cursor:pointer;font-weight:650}
+.exercise-id-list{line-height:1.8;overflow-wrap:anywhere}
+.utility-dialog-actions{margin-top:14px}
+.utility-dialog-actions button{min-height:46px;padding:0 15px;border:1px solid var(--deep);background:var(--deep);color:#fff;font:650 12px var(--sans);cursor:pointer}
+.utility-dialog-actions p{min-height:18px;margin:8px 0 0;color:#506947;font-size:12px}
+.plan-history-list{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.plan-history-list li{padding:12px;border:1px solid #dce3d8;background:#fff}
+.plan-history-list strong{font-size:12px;color:#304d3c}
+.plan-history-list span{float:right;color:#7a867b;font-size:10px}
+.plan-history-list p{margin:6px 0 0;color:#566559;font-size:12px}
+.set-tracker{display:grid;gap:9px;margin:0 0 14px;padding:13px;border:1px solid #dbe3d7;background:#f7f8f4}
+.set-tracker-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.set-tracker-heading h4{margin:0;color:#304d3c;font-size:13px}
+.set-tracker-heading span{color:#657267;font-size:11px;font-weight:650}
+.set-tracker>label{display:grid;gap:5px;color:#57675a;font-size:11px;font-weight:650}
+.set-tracker input{width:100%;min-height:44px;padding:8px 10px;border:1px solid #cbd6c7;background:#fff;color:var(--ink);font:14px var(--sans)}
+.set-tracker-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.set-tracker-actions button{min-height:44px;padding:0 10px;border:1px solid #cbd6c7;background:#fff;color:#354a39;font:650 11px var(--sans);cursor:pointer}
+.set-tracker-actions .timer-primary{border-color:var(--deep);background:var(--deep);color:#fff}
+#set-list{display:grid;gap:5px;margin:0;padding:0;list-style:none}
+#set-list:empty{display:none}
+#set-list li{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#58675a;font-size:12px}
+#set-list button{min-height:36px;padding:0 8px;border:0;background:transparent;color:#6d7f64;font:600 10px var(--sans);text-decoration:underline;cursor:pointer}
+.backup-tools{display:grid;gap:9px;margin:0 0 12px;padding:13px;border:1px solid #dce3d8;background:#f0f3ed}
+.backup-tools p{margin:0;color:#617064;font-size:11px;line-height:1.45}
+.backup-tools>div{display:flex;gap:8px;flex-wrap:wrap}
+#backup-status{min-height:16px;color:#527347;font-size:11px}
+.connection-status{margin-left:4px;color:#6d7b70;font-size:9px;white-space:nowrap}
+.connection-status.is-offline{color:#9a644b}
+.install-app{min-height:38px;padding:0 10px;border:1px solid #bdcbb7;background:#e8efe3;color:#304d3c;font:650 10px var(--sans);cursor:pointer}
+@media(max-width:700px){
+  .connection-status{display:inline-flex;max-width:76px;overflow:hidden;text-overflow:ellipsis;font-size:8px}
+  .install-app{min-height:36px;padding:0 8px;font-size:10px}
+  .weekly-chart-card{padding:13px 12px}
+  .chart-heading h2{font-size:17px}
+  .chart-heading p{font-size:10px}
+  #chart-period{font-size:9px}
+  .week-chart{gap:4px;min-height:108px;margin-top:12px}
+  .week-column{grid-template-rows:15px 58px auto 13px;gap:3px}
+  .week-column-label,.week-column small{font-size:8px}
+  .plan-tools{align-items:stretch;flex-direction:column;gap:9px;margin-bottom:11px;padding:12px}
+  .plan-tool-actions{display:grid;grid-template-columns:1fr 1fr}
+  .plan-tool-actions button{min-height:44px;padding:0 8px;font-size:10px}
+  .utility-dialog{inset:auto 0 0;width:100%;max-width:none;max-height:92dvh;border-radius:18px 18px 0 0;padding-bottom:env(safe-area-inset-bottom);transform:none}
+  .utility-dialog .dialog-head{border-radius:18px 18px 0 0}
+  .utility-dialog-body{padding:16px}
+  .utility-dialog-body h2{font-size:24px}
+  #plan-json{min-height:175px;font-size:13px}
+  .set-tracker{padding:11px}
+  .backup-tools>div{display:grid;grid-template-columns:1fr 1fr}
+  .backup-tools button{padding:0 7px;font-size:10px}
+}
+
 
