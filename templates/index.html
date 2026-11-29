@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f5ef">
+  <title>Calis — Nhật ký tập luyện</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Calis trang chủ"><span class="brand-mark">C</span><span>calis<span class="brand-dot">.</span></span></a>
+      <span class="top-note"><span class="status-dot"></span> KẾ HOẠCH CÁ NHÂN</span>
+      <span class="week-label">TUẦN 01 <span>↗</span></span>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span>01</span> · HÀNH TRÌNH BẮT ĐẦU TỪ ĐÂY</p>
+          <h1>Mạnh lên,<br><em>từng chút một.</em></h1>
+          <p class="hero-text">Tập có chủ đích. Nghỉ khi cần. Ghi nhận từng tiến bộ nhỏ — đó là cách sức mạnh được xây nên.</p>
+          <a class="primary-link" href="#workouts">Chọn buổi tập <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-art" aria-label="Minh hoạ tư thế tập luyện">
+          <div class="art-ring"></div><span class="art-index">FIG. 01 / FOUNDATION</span>
+          <div class="art-person"><span class="head"></span><span class="torso"></span><span class="arm arm-left"></span><span class="arm arm-right"></span><span class="leg leg-left"></span><span class="leg leg-right"></span></div>
+          <span class="art-caption">MOVE WITH CONTROL<br>BUILD WITH PATIENCE</span>
+          <span class="art-spark">✳</span>
+        </div>
+      </section>
+
+      <section class="overview" id="progress" aria-label="Tổng quan tuần">
+        <div class="section-kicker"><span>01 — TỔNG QUAN</span><span class="muted">LẮNG NGHE CƠ THỂ</span></div>
+        <div class="stats-grid">
+          <article class="stat-card stat-main"><div class="stat-label">BUỔI TẬP TUẦN NÀY <span>↗</span></div><div class="stat-number"><strong id="week-count">0</strong><span>/ 3</span></div><div class="progress-track"><span id="week-progress"></span></div><div class="stat-foot"><span id="week-caption">Mỗi buổi là một bước tiến.</span><span>01</span></div></article>
+          <article class="stat-card"><div class="stat-label">PHÚT VẬN ĐỘNG</div><div class="stat-number"><strong id="week-minutes">0</strong><span>min</span></div><div class="stat-foot"><span>Nhịp độ của riêng bạn.</span><span>02</span></div></article>
+          <article class="stat-card stat-note"><div class="note-icon">✳</div><div class="stat-label">NHẮC NHẸ</div><p>Tuần đầu là để làm quen. Giữ chuyển động êm và dừng nếu thấy đau tăng.</p><span class="note-link">KỸ THUẬT TRƯỚC, SỐ LẦN SAU</span></article>
+        </div>
+      </section>
+
+      <section class="plan-section" id="workouts">
+        <div class="section-kicker"><span>02 — KẾ HOẠCH TUẦN 01</span><span class="muted">15–20 PHÚT · LINH HOẠT</span></div>
+        <div class="session-tabs" role="tablist" aria-label="Chọn buổi tập"><button class="session-tab is-active" id="tab-a" type="button" role="tab" aria-selected="true" aria-controls="session-a" data-session="A"><span>Buổi A</span><small>Nền tảng</small></button><button class="session-tab" id="tab-b" type="button" role="tab" aria-selected="false" aria-controls="session-b" data-session="B"><span>Buổi B</span><small>Ổn định</small></button><button class="session-tab" id="tab-c" type="button" role="tab" aria-selected="false" aria-controls="session-c" data-session="C"><span>Buổi C</span><small>Vận động</small></button></div><p class="session-hint">Chọn buổi bạn muốn tập. Nhấn vào bài tập để xem clip ngắn và cách thực hiện.</p><div class="plan-grid">
+          <article class="plan-card is-active" id="session-a" data-session-card="A" role="tabpanel" aria-labelledby="tab-a"><div class="plan-top"><span class="session-tag">BUỔI A</span><span class="plan-time">18–20 PHÚT</span></div><h3>Nền tảng toàn thân</h3><p class="session-intro">Tập đẩy, đứng lên từ ghế và bắp chân.</p><div class="exercise-list">
+            <button class="exercise-button" type="button" data-exercise="wall-pushup"><span class="exercise-thumb"><img src="https://img.youtube.com/vi/5NPvv40gd3Q/mqdefault.jpg" alt="Minh họa chống đẩy tường" loading="lazy" decoding="async" width="112" height="72"><i>▶</i></span><span class="exercise-copy"><strong>Chống đẩy tường</strong><small>2 hiệp × 6–8 lần · nghỉ 45–60 giây</small></span><span class="exercise-open">Xem ↗</span></button>
+            <button class="exercise-button" type="button" data-exercise="sit-to-stand"><span class="exercise-thumb"><img src="https://img.youtube.com/vi/29WFLqHgYZ0/mqdefault.jpg" alt="Minh họa đứng lên ngồi xuống ghế" loading="lazy" decoding="async" width="112" height="72"><i>▶</i></span><span class="exercise-copy"><strong>Đứng lên, ngồi xuống ghế</strong><small>1–2 hiệp × 5–8 lần · nếu không đau</small></span><span class="exercise-open">Xem ↗</span></button>
+            <button class="exercise-button" type="button" data-exercise="calf-raise"><span class="exercise-thumb"><img src="https://img.youtube.com/vi/Im-laBJ-epY/mqdefault.jpg" alt="Minh họa nhón gót" loading="lazy" decoding="async" width="112" height="72"><i>▶</i></span><span class="exercise-copy"><strong>Nhón gót có vịn ghế</strong><small>2 hiệp × 8–10 lần · nghỉ 45 giây</small></span><span class="exercise-open">Xem ↗</span></button>
+          </div><div class="plan-foot">CHẬM · ÊM · CÓ KIỂM SOÁT</div></article>
+          <article class="plan-card" id="session-b" data-session-card="B" role="tabpanel" aria-labelledby="tab-b"><div class="plan-top"><span class="session-tag">BUỔI B</span><span class="plan-time">15–20 PHÚT</span></div><h3>Tư thế & ổn định</h3><p class="session-intro">Tập nhẹ phần thân trên và hông, có ghế để giữ thăng bằng.</p><div class="exercise-list">
+            <button class="exercise-button" type="button" data-exercise="shoulder-blade"><span class="exercise-thumb"><img src="https://img.youtube.com/vi/BaL1QgRc-5k/mqdefault.jpg" alt="Minh họa kéo bả vai nhẹ" loading="lazy" decoding="async" width="112" height="72"><i>▶</i></span><span class="exercise-copy"><strong>Kéo hai bả vai nhẹ</strong><small>2 hiệp × 8 lần · giữ 2 giây</small></span><span class="exercise-open">Xem ↗</span></button>
+            <button class="exercise-button" type="button" data-exercise="hip-abduction"><span class="exercise-thumb"><img src="https://img.youtube.com/vi/m6lQ1A_CV90/mqdefault.jpg" alt="Minh họa dang chân sang bên" loading="lazy" decoding="async" width="112" height="72"><i>▶</i></span><span class="exercise-copy"><strong>Dang chân sang bên, vịn ghế</strong><small>1–2 hiệp × 8 lần mỗi bên</small></span><span class="exercise-open">Xem ↗</span></button>
+            <button class="exercise-button" type="button" data-exercise="wall-pushup"><span class="exercise-thumb"><img src="https://img.youtube.com/vi/5NPvv40gd3Q/mqdefault.jpg" alt="Minh họa chống đẩy tường" loading="lazy" decoding="async" width="112" height="72"><i>▶</i></span><span class="exercise-copy"><strong>Chống đẩy tường</strong><small>2 hiệp × 6 lần · nhẹ nhàng</small></span><span class="exercise-open">Xem ↗</span></button>
+          </div><div class="plan-foot">THĂNG BẰNG · KHÔNG GỒNG</div></article>
+          <article class="plan-card" id="session-c" data-session-card="C" role="tabpanel" aria-labelledby="tab-c"><div class="plan-top"><span class="session-tag">BUỔI C</span><span class="plan-time">15–20 PHÚT</span></div><h3>Vận động nhẹ</h3><p class="session-intro">Một buổi ngắn để cơ thể vận động thoải mái, không cần tập nhanh.</p><div class="exercise-list">
+            <button class="exercise-button" type="button" data-exercise="march"><span class="exercise-thumb"><img src="https://img.youtube.com/vi/_Ox0N-Ab3Sc/mqdefault.jpg" alt="Minh họa đi bộ nâng gối tại chỗ" loading="lazy" decoding="async" width="112" height="72"><i>▶</i></span><span class="exercise-copy"><strong>Đi bộ nâng gối tại chỗ</strong><small>3 lượt × 45 giây · nghỉ 30 giây</small></span><span class="exercise-open">Xem ↗</span></button>
+            <button class="exercise-button" type="button" data-exercise="calf-raise"><span class="exercise-thumb"><img src="https://img.youtube.com/vi/Im-laBJ-epY/mqdefault.jpg" alt="Minh họa nhón gót" loading="lazy" decoding="async" width="112" height="72"><i>▶</i></span><span class="exercise-copy"><strong>Nhón gót có vịn ghế</strong><small>2 hiệp × 8 lần · thật chậm</small></span><span class="exercise-open">Xem ↗</span></button>
+            <button class="exercise-button" type="button" data-exercise="shoulder-roll"><span class="exercise-thumb"><img src="https://img.youtube.com/vi/BaL1QgRc-5k/mqdefault.jpg" alt="Minh họa xoay vai nhẹ" loading="lazy" decoding="async" width="112" height="72"><i>▶</i></span><span class="exercise-copy"><strong>Xoay vai nhẹ</strong><small>8 vòng ra sau, rồi 8 vòng ra trước</small></span><span class="exercise-open">Xem ↗</span></button>
+          </div><div class="plan-foot">NHẸ NHÀNG · TỰ CHỌN NHỊP ĐỘ</div></article>
+        </div>
+        <p class="plan-caution">Chọn thứ tự A, B, C theo lịch của bạn và nghỉ ít nhất một ngày giữa buổi nếu thuận tiện. Ghế phải chắc, không bánh xe và đặt trên sàn không trơn. Bỏ qua động tác nào gây đau hoặc làm đau tăng.</p>
+        <dialog id="exercise-dialog" class="exercise-dialog" aria-labelledby="exercise-title"><div class="dialog-head"><span class="dialog-kicker">HƯỚNG DẪN ĐỘNG TÁC</span><button type="button" class="dialog-close" aria-label="Đóng">×</button></div><div class="dialog-content"><div class="dialog-media"><img id="exercise-image" src="" alt=""><p class="video-caption">CLIP MINH HỌA · KHOẢNG 30 GIÂY</p><div id="exercise-video"></div></div><div class="dialog-info"><span id="exercise-tag" class="session-tag">BEGINNER</span><h3 id="exercise-title"></h3><p id="exercise-dose" class="exercise-dose"></p><ol id="exercise-steps" class="exercise-steps"></ol><p id="exercise-caution" class="exercise-caution"></p><a id="exercise-source" class="exercise-source" href="#" target="_blank" rel="noopener noreferrer">Mở video hướng dẫn ↗</a></div></div></dialog>
+      </section>
+
+      <section class="log-layout" id="log-form">
+        <div class="log-intro"><div class="section-kicker"><span>03 — NHẬT KÝ</span></div><h2>Mỗi lần tập<br>đều <em>đáng nhớ.</em></h2><p>Ghi lại buổi tập và cảm giác cơ thể. Tuần đầu không cần tập đến kiệt sức.</p><div class="log-aside"><span>✳</span><p>Đau tăng hoặc động tác gây đau? Hãy dừng bài tập đó và nghỉ.</p></div></div>
+        <form id="workout-form" class="workout-form">
+          <div class="form-heading"><span>GHI BUỔI TẬP MỚI</span><span class="required">* BẮT BUỘC</span></div>
+          <div class="form-row"><label>Ngày tập <input type="date" name="date" required></label><label>Buổi <select name="session"><option>Buổi A</option><option>Buổi B</option><option>Buổi C</option><option>Buổi bổ sung</option></select></label></div>
+          <div class="form-row"><label>Thời lượng <span class="input-suffix"><input type="number" name="duration" min="0" max="180" value="15"><b>phút</b></span></label><label>Mức khó <select name="effort"><option>Nhẹ</option><option>Vừa</option><option>Khá nặng</option></select></label></div>
+          <label>Bài tập & số lần<textarea name="exercises" rows="3" placeholder="Ví dụ: Chống đẩy tường 2 × 6 lần"></textarea></label>
+          <div class="form-row pain-row"><label>Đau ở đâu? <select name="pain"><option value="none">Không đau</option><option>Đầu gối</option><option>Lưng dưới</option><option>Cổ tay</option><option>Vai / khuỷu tay</option><option>Khác</option></select></label><label>Mức đau <span class="input-suffix"><input type="number" name="pain_level" min="0" max="10" value="0"><b>/ 10</b></span></label></div>
+          <label>Ghi chú thêm <textarea name="notes" rows="2" placeholder="Cảm giác trong và sau buổi tập…"></textarea></label>
+          <div class="form-actions"><button class="save-button" type="submit">Lưu buổi tập <span>↗</span></button><span class="privacy-note">Lưu trên máy tính này</span></div>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="history-section" id="history-section"><div class="section-kicker"><span>04 — NHỮNG BUỔI ĐÃ QUA</span><span class="muted" id="history-count">0 BUỔI</span></div><div id="history-list" class="history-list"></div></section>
+
+      <section class="share-card"><div class="share-symbol">↗</div><div><div class="share-label">CẬP NHẬT SAU MỖI BUỔI</div><h2>Gửi báo cáo<br><em>để chỉnh buổi tiếp.</em></h2><p>Sau khi lưu buổi tập, nhấn “Báo cáo” ngay trong nhật ký. Sao chép nội dung và dán vào cuộc trò chuyện này để cùng điều chỉnh buổi kế tiếp.</p></div><button id="share-button" class="share-button" type="button">Tạo báo cáo mới nhất <span>→</span></button></section>
+      <div id="share-output" class="share-output" hidden><div class="output-head"><span>BÁO CÁO BUỔI TẬP</span><button id="copy-button" type="button">Sao chép</button></div><textarea id="share-message" rows="8" readonly></textarea><p id="copy-status" aria-live="polite"></p></div>
+    </main>
+
+    <footer><a class="brand" href="#top"><span class="brand-mark">C</span><span>calis<span class="brand-dot">.</span></span></a><span>TIẾN BỘ LÀ SỰ KIÊN TRÌ QUA TỪNG BUỔI TẬP.</span><span>© 2026 · MOVE WELL</span></footer>
+  </div>
+  <nav class="mobile-nav" aria-label="Điều hướng nhanh">
+    <a class="is-current" href="#workouts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-7"/></svg><span>Kế hoạch</span></a>
+    <a href="#log-form"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Ghi buổi</span></a>
+    <a href="#history-section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span>Lịch sử</span></a>
+  </nav>  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
+
+
+

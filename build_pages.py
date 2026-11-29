@@ -1,0 +1,32 @@
+from __future__ import annotations
+
+import argparse
+import shutil
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+
+
+def build(output: Path) -> None:
+    template = (ROOT / "templates" / "index.html").read_text(encoding="utf-8")
+    template = template.replace(
+        "{{ url_for('static', filename='style.css') }}", "./static/style.css"
+    ).replace(
+        "{{ url_for('static', filename='app.js') }}", "./static/app.js"
+    )
+    if "{{ url_for" in template:
+        raise ValueError("Template còn URL Flask chưa được chuyển sang đường dẫn tĩnh.")
+
+    output.mkdir(parents=True, exist_ok=True)
+    (output / "index.html").write_text(template, encoding="utf-8")
+    static_output = output / "static"
+    shutil.copytree(ROOT / "static", static_output, dirs_exist_ok=True)
+    (output / ".nojekyll").write_text("", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Build Calis for GitHub Pages")
+    parser.add_argument("--output", type=Path, default=ROOT / "_site")
+    arguments = parser.parse_args()
+    build(arguments.output.resolve())
+    print(f"Built static site at {arguments.output.resolve()}")
