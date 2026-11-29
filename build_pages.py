@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import shutil
 from pathlib import Path
 
@@ -9,10 +10,12 @@ ROOT = Path(__file__).resolve().parent
 
 def build(output: Path) -> None:
     template = (ROOT / "templates" / "index.html").read_text(encoding="utf-8")
+    style_version = hashlib.sha256((ROOT / "static" / "style.css").read_bytes()).hexdigest()[:12]
+    script_version = hashlib.sha256((ROOT / "static" / "app.js").read_bytes()).hexdigest()[:12]
     template = template.replace(
-        "{{ url_for('static', filename='style.css') }}", "./static/style.css"
+        "{{ url_for('static', filename='style.css') }}", f"./static/style.css?v={style_version}"
     ).replace(
-        "{{ url_for('static', filename='app.js') }}", "./static/app.js"
+        "{{ url_for('static', filename='app.js') }}", f"./static/app.js?v={script_version}"
     )
     if "{{ url_for" in template:
         raise ValueError("Template còn URL Flask chưa được chuyển sang đường dẫn tĩnh.")
@@ -33,3 +36,4 @@ if __name__ == "__main__":
     arguments = parser.parse_args()
     build(arguments.output.resolve())
     print(f"Built static site at {arguments.output.resolve()}")
+
