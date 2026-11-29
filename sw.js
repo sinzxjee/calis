@@ -13,7 +13,10 @@ self.addEventListener('install', event => {
         .filter(url => url.origin === self.location.origin && url.href.startsWith(self.registration.scope));
       await Promise.allSettled(assets.map(url => cache.add(url.href)));
     }
-    await cache.add(new URL('static/icon.svg', baseUrl).href);
+    await Promise.allSettled([
+      cache.add(new URL('static/icon-192.png', baseUrl).href),
+      cache.add(new URL('static/icon-512.png', baseUrl).href),
+    ]);
     await cache.add(new URL('manifest.webmanifest', baseUrl).href).catch(() => {});
   })());
   self.skipWaiting();

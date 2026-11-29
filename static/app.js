@@ -206,37 +206,37 @@ refresh().catch(error => { list.innerHTML = `<div class="empty-history">${escape
 
 const exerciseGuide = {
   'wall-pushup': {
-    title: 'Chống đẩy tường', dose: '2 hiệp × 6–8 lần · nghỉ 45–60 giây', video: '5NPvv40gd3Q', videoStart: 0, videoEnd: 30, source: 'https://www.nhs.uk/live-well/exercise/strength-exercises/', sourceName: 'Cách chống đẩy tường của NHS',
+    title: 'Chống đẩy tường', dose: '2 hiệp × 6–8 lần · nghỉ 45–60 giây', duration: '3–4 phút', muscles: ['Ngực', 'Vai', 'Tay sau'], equipment: 'Tường trống', video: '5NPvv40gd3Q', videoStart: 0, videoEnd: 30, source: 'https://www.nhs.uk/live-well/exercise/strength-exercises/', sourceName: 'Cách chống đẩy tường của NHS',
     steps: ['Đứng cách tường khoảng một cánh tay; đặt hai bàn tay ngang ngực, rộng hơn vai một chút.', 'Giữ người thành một đường thẳng, từ đầu đến hông và chân.', 'Gập khuỷu tay để ngực tiến gần tường; đẩy tường nhẹ nhàng để trở lại.', 'Thở đều, không khóa khuỷu tay và không ưỡn lưng.'] ,
     caution: 'Nếu cổ tay khó chịu, dừng lại. Có thể đứng gần tường hơn để giảm độ khó.'
   },
   'sit-to-stand': {
-    title: 'Đứng lên, ngồi xuống ghế', dose: '1–2 hiệp × 5–8 lần · chỉ khi đầu gối và lưng thấy ổn', video: '29WFLqHgYZ0', videoStart: 0, videoEnd: 30, source: 'https://www.nhs.uk/live-well/exercise/strength-exercises/', sourceName: 'Hướng dẫn sit-to-stand của NHS',
+    title: 'Đứng lên, ngồi xuống ghế', dose: '1–2 hiệp × 5–8 lần · chỉ khi đầu gối và lưng thấy ổn', duration: '3–4 phút', muscles: ['Đùi', 'Mông'], equipment: 'Ghế chắc chắn', video: '29WFLqHgYZ0', videoStart: 0, videoEnd: 30, source: 'https://www.nhs.uk/live-well/exercise/strength-exercises/', sourceName: 'Hướng dẫn sit-to-stand của NHS',
     steps: ['Đặt ghế chắc chắn sát tường để ghế không trượt; ngồi gần mép ghế, hai bàn chân đặt phẳng.', 'Nghiêng người nhẹ về trước rồi đứng lên từ từ, đầu gối hướng cùng chiều mũi chân.', 'Đứng vững trong chốc lát, sau đó đẩy hông ra sau và ngồi xuống có kiểm soát.', 'Có thể dùng tay vịn đùi hoặc ghế để hỗ trợ. Bắt đầu với 5 lần.'],
     caution: 'Bỏ qua bài này nếu đầu gối hoặc lưng dưới đau/khó chịu. Không cố đứng lên bằng đà.'
   },
   'calf-raise': {
-    title: 'Nhón gót có vịn ghế', dose: '2 hiệp × 8–10 lần · nghỉ 45 giây', video: 'Im-laBJ-epY', videoStart: 0, videoEnd: 30, source: 'https://www.nhs.uk/live-well/exercise/strength-exercises/', sourceName: 'Hình minh họa calf raise của NHS',
+    title: 'Nhón gót có vịn ghế', dose: '2 hiệp × 8–10 lần · nghỉ 45 giây', duration: '3 phút', muscles: ['Bắp chân'], equipment: 'Ghế chắc chắn', video: 'Im-laBJ-epY', videoStart: 0, videoEnd: 30, source: 'https://www.nhs.uk/live-well/exercise/strength-exercises/', sourceName: 'Hình minh họa calf raise của NHS',
     steps: ['Đứng sau ghế chắc chắn và đặt nhẹ hai tay lên lưng ghế để giữ thăng bằng.', 'Hai bàn chân song song, đứng thẳng; từ từ nhón cả hai gót lên.', 'Dừng ở độ cao thoải mái rồi hạ gót xuống thật chậm.', 'Giữ trọng lượng đều trên hai chân, không nhún hoặc nghiêng người.'],
     caution: 'Chỉ dùng ghế để giữ thăng bằng, không kéo mạnh ghế. Dừng nếu xuất hiện đau.'
   },
   'shoulder-blade': {
-    title: 'Kéo hai bả vai nhẹ', dose: '2 hiệp × 8 lần · giữ nhẹ 2 giây', video: 'BaL1QgRc-5k', videoStart: 95, videoEnd: 125, source: 'https://www.southtees.nhs.uk/resources/shoulder-posture/', sourceName: 'Minh họa tư thế vai của South Tees NHS',
+    title: 'Kéo hai bả vai nhẹ', dose: '2 hiệp × 8 lần · giữ nhẹ 2 giây', duration: '3 phút', muscles: ['Lưng trên', 'Vai sau'], equipment: 'Không cần dụng cụ', video: 'BaL1QgRc-5k', videoStart: 95, videoEnd: 125, source: 'https://www.southtees.nhs.uk/resources/shoulder-posture/', sourceName: 'Minh họa tư thế vai của South Tees NHS',
     steps: ['Ngồi hoặc đứng thoải mái, hai tay thả lỏng dọc thân.', 'Nhẹ nhàng đưa hai bả vai về phía sau và gần nhau; giữ cổ thả lỏng.', 'Giữ 2 giây rồi thả lỏng hoàn toàn. Đây là chuyển động nhỏ, không cần ưỡn lưng.', 'Lặp lại chậm và đều.'],
     caution: 'Không nhún vai lên tai hoặc siết mạnh. Dừng nếu vai hay lưng thấy đau.'
   },
   'hip-abduction': {
-    title: 'Dang chân sang bên, vịn ghế', dose: '1–2 hiệp × 8 lần mỗi bên', video: 'm6lQ1A_CV90', videoStart: 0, videoEnd: 30, source: 'https://www.nhs.uk/live-well/exercise/strength-exercises/', sourceName: 'Minh họa sideways leg lift của NHS',
+    title: 'Dang chân sang bên, vịn ghế', dose: '1–2 hiệp × 8 lần mỗi bên', duration: '3–4 phút', muscles: ['Mông bên', 'Hông'], equipment: 'Ghế chắc chắn', video: 'm6lQ1A_CV90', videoStart: 0, videoEnd: 30, source: 'https://www.nhs.uk/live-well/exercise/strength-exercises/', sourceName: 'Minh họa sideways leg lift của NHS',
     steps: ['Đứng sau ghế chắc chắn và đặt tay lên lưng ghế để giữ thăng bằng.', 'Giữ thân người thẳng; đưa một chân sang bên một đoạn nhỏ, mũi chân hướng ra trước.', 'Không nghiêng người hoặc xoay hông. Hạ chân về chậm rồi đổi bên.', 'Bắt đầu với 5–8 lần mỗi bên trong phạm vi thoải mái.'],
     caution: 'Nếu đầu gối hoặc hông đau, bỏ qua bài này. Không nâng chân quá cao.'
   },
   'march': {
-    title: 'Đi bộ nâng gối tại chỗ', dose: '3 lượt × 45 giây · nghỉ 30 giây', timerSeconds: 45, video: '_Ox0N-Ab3Sc', videoStart: 0, videoEnd: 30, source: 'https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/', sourceName: 'Video làm nóng và vận động nhẹ của NHS',
+    title: 'Đi bộ nâng gối tại chỗ', dose: '3 lượt × 45 giây · nghỉ 30 giây', duration: '4 phút', muscles: ['Tim mạch', 'Đùi', 'Bắp chân'], equipment: 'Không cần dụng cụ', timerSeconds: 45, video: '_Ox0N-Ab3Sc', videoStart: 0, videoEnd: 30, source: 'https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/', sourceName: 'Video làm nóng và vận động nhẹ của NHS',
     steps: ['Đứng gần ghế hoặc tường nếu muốn có điểm tựa.', 'Bước tại chỗ, nâng từng bàn chân vừa đủ khỏi sàn; không cần nâng gối cao.', 'Tay vung nhẹ tự nhiên, thân người thẳng và thở đều.', 'Đi chậm đến vừa trong 45 giây; nghỉ nếu hụt hơi hoặc thấy khó chịu.'],
     caution: 'Đây là đi bộ tại chỗ nhẹ, không phải chạy nâng cao gối. Giảm nhịp hoặc dừng nếu đau hay chóng mặt.'
   },
   'shoulder-roll': {
-    title: 'Xoay vai nhẹ', dose: '8 vòng ra sau, sau đó 8 vòng ra trước', video: 'BaL1QgRc-5k', videoStart: 30, videoEnd: 60, source: 'https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/', sourceName: 'Các video vận động nhẹ của NHS',
+    title: 'Xoay vai nhẹ', dose: '8 vòng ra sau, sau đó 8 vòng ra trước', duration: '2 phút', muscles: ['Vai', 'Lưng trên'], equipment: 'Không cần dụng cụ', video: 'BaL1QgRc-5k', videoStart: 30, videoEnd: 60, source: 'https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/', sourceName: 'Các video vận động nhẹ của NHS',
     steps: ['Đứng hoặc ngồi thẳng thoải mái, thả lỏng hai tay.', 'Nâng vai nhẹ lên, đưa ra sau rồi hạ xuống thành vòng tròn chậm.', 'Lặp lại 8 vòng nhỏ, đổi chiều 8 vòng.', 'Giữ cổ và hàm thư giãn; không xoay nhanh hoặc cố kéo căng.'],
     caution: 'Chỉ xoay trong phạm vi dễ chịu. Dừng nếu đau hoặc tê.'
   }
@@ -307,7 +307,7 @@ function renderPlan() {
     card.querySelector('.session-intro').textContent = session.intro;
     card.querySelector('.exercise-list').innerHTML = session.exercises.map((exercise, index) => {
       const guide = exerciseGuide[exercise.id];
-      return `<button class="exercise-button" type="button" data-exercise="${escapeHtml(exercise.id)}" data-session="${letter}" data-plan-index="${index}"><span class="exercise-thumb"><img src="https://img.youtube.com/vi/${escapeHtml(guide.video)}/mqdefault.jpg" alt="Minh họa ${escapeHtml(guide.title)}" loading="lazy" decoding="async" width="112" height="72"><i>▶</i></span><span class="exercise-copy"><strong>${escapeHtml(guide.title)}</strong><small>${escapeHtml(exercise.dose)}</small></span><span class="exercise-open">Xem ↗</span></button>`;
+      return `<button class="exercise-button" type="button" data-exercise="${escapeHtml(exercise.id)}" data-session="${letter}" data-plan-index="${index}"><span class="exercise-thumb"><img src="https://img.youtube.com/vi/${escapeHtml(guide.video)}/mqdefault.jpg" alt="Minh họa ${escapeHtml(guide.title)}" loading="lazy" decoding="async" width="112" height="72"><i>▶</i></span><span class="exercise-copy"><strong>${escapeHtml(guide.title)}</strong><small>${escapeHtml(exercise.dose)}</small><span class="exercise-meta"><span>◷ ${escapeHtml(guide.duration)}</span>${guide.muscles.map(muscle => `<span>${escapeHtml(muscle)}</span>`).join('')}<span>◇ ${escapeHtml(guide.equipment)}</span></span></span><span class="exercise-open">Xem ↗</span></button>`;
     }).join('');
   }
   const version = document.querySelector('#plan-version');
@@ -517,6 +517,8 @@ document.querySelector('.plan-grid').addEventListener('click', event => {
   activePlanExercise = { session, index, id: button.dataset.exercise, dose: planExercise.dose };
   document.querySelector('#exercise-title').textContent = item.title;
   document.querySelector('#exercise-dose').textContent = planExercise.dose;
+  document.querySelector('#exercise-meta').innerHTML = `<span>◷ ${escapeHtml(item.duration)}</span>${item.muscles.map(muscle => `<span>${escapeHtml(muscle)}</span>`).join('')}<span>◇ ${escapeHtml(item.equipment)}</span>`;
+  document.querySelector('#exercise-session-name').textContent = `BUỔI ${session} · ĐỘNG TÁC ${index + 1}/${currentPlan.sessions[session].exercises.length}`;
   document.querySelector('#exercise-steps').innerHTML = item.steps.map(step => `<li>${escapeHtml(step)}</li>`).join('');
   document.querySelector('#exercise-caution').textContent = item.caution;
   document.querySelector('#exercise-source').href = item.source;
@@ -528,6 +530,7 @@ document.querySelector('.plan-grid').addEventListener('click', event => {
   exerciseTimerTarget.value = item.timerSeconds ? String(item.timerSeconds) : '';
   resetExerciseClock(item.timerSeconds ? 'Động tác này có sẵn thời lượng 45 giây.' : 'Để trống để bấm giờ lên, hoặc nhập mục tiêu đếm ngược.');
   renderSetTracker();
+  document.body.classList.add('is-working-out');
   exerciseDialog.showModal();
 });
 
@@ -630,6 +633,7 @@ document.querySelector('#plan-json').value = '';
 
 document.querySelector('.dialog-close').addEventListener('click', () => exerciseDialog.close());
 exerciseDialog.addEventListener('close', () => {
+  document.body.classList.remove('is-working-out');
   if (exerciseStartedAt !== null) {
     exerciseElapsedMs = currentExerciseElapsed();
     exerciseStartedAt = null;
