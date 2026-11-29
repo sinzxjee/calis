@@ -190,7 +190,7 @@ const exerciseGuide = {
     caution: 'Nếu đầu gối hoặc hông đau, bỏ qua bài này. Không nâng chân quá cao.'
   },
   'march': {
-    title: 'Đi bộ nâng gối tại chỗ', dose: '3 lượt × 45 giây · nghỉ 30 giây', video: '_Ox0N-Ab3Sc', videoStart: 0, videoEnd: 30, source: 'https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/', sourceName: 'Video làm nóng và vận động nhẹ của NHS',
+    title: 'Đi bộ nâng gối tại chỗ', dose: '3 lượt × 45 giây · nghỉ 30 giây', timerSeconds: 45, video: '_Ox0N-Ab3Sc', videoStart: 0, videoEnd: 30, source: 'https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/', sourceName: 'Video làm nóng và vận động nhẹ của NHS',
     steps: ['Đứng gần ghế hoặc tường nếu muốn có điểm tựa.', 'Bước tại chỗ, nâng từng bàn chân vừa đủ khỏi sàn; không cần nâng gối cao.', 'Tay vung nhẹ tự nhiên, thân người thẳng và thở đều.', 'Đi chậm đến vừa trong 45 giây; nghỉ nếu hụt hơi hoặc thấy khó chịu.'],
     caution: 'Đây là đi bộ tại chỗ nhẹ, không phải chạy nâng cao gối. Giảm nhịp hoặc dừng nếu đau hay chóng mặt.'
   },
@@ -202,6 +202,87 @@ const exerciseGuide = {
 };
 
 const exerciseDialog = document.querySelector('#exercise-dialog');
+function formatClock(milliseconds) {
+  const seconds = Math.max(0, Math.floor(milliseconds / 1000));
+  const hours = Math.floor(seconds / 3600);
+  const minutes = Math.floor((seconds % 3600) / 60);
+  const remainder = seconds % 60;
+  const pad = value => String(value).padStart(2, '0');
+  return hours ? `${pad(hours)}:${pad(minutes)}:${pad(remainder)}` : `${pad(minutes)}:${pad(remainder)}`;
+}
+
+const exerciseClock = document.querySelector('#exercise-clock');
+const exerciseClockStatus = document.querySelector('#exercise-clock-status');
+const exerciseTimerTarget = document.querySelector('#exercise-timer-target');
+const exerciseTimerToggle = document.querySelector('#exercise-timer-toggle');
+let exerciseElapsedMs = 0;
+let exerciseStartedAt = null;
+let exerciseTargetMs = 0;
+let exerciseTimerInterval = null;
+let exerciseTimerFinished = false;
+let exerciseTimerMode = 'movement';
+
+function currentExerciseElapsed() {
+  return exerciseElapsedMs + (exerciseStartedAt === null ? 0 : performance.now() - exerciseStartedAt);
+}
+
+function renderExerciseClock() {
+  const elapsed = currentExerciseElapsed();
+  const shown = exerciseTargetMs ? Math.max(0, exerciseTargetMs - elapsed) : elapsed;
+  exerciseClock.textContent = formatClock(shown);
+  if (exerciseTargetMs && shown <= 0 && exerciseStartedAt !== null) {
+    exerciseElapsedMs = exerciseTargetMs;
+    exerciseStartedAt = null;
+    exerciseTimerFinished = true;
+    clearInterval(exerciseTimerInterval);
+    exerciseTimerInterval = null;
+    exerciseTimerToggle.textContent = 'Lặp lại';
+    exerciseClockStatus.textContent = exerciseTimerMode === 'rest' ? 'Hết giờ nghỉ. Tiếp tục khi bạn sẵn sàng.' : 'Hết giờ. Nghỉ nếu cần rồi tiếp tục nhẹ nhàng.';
+  }
+}
+
+function resetExerciseClock(message) {
+  clearInterval(exerciseTimerInterval);
+  exerciseTimerInterval = null;
+  exerciseElapsedMs = 0;
+  exerciseStartedAt = null;
+  exerciseTargetMs = Math.max(0, Math.min(900, Number(exerciseTimerTarget.value) || 0)) * 1000;
+  exerciseTimerFinished = false;
+  exerciseTimerMode = 'movement';
+  exerciseTimerToggle.textContent = 'Bắt đầu';
+  exerciseClock.textContent = formatClock(exerciseTargetMs);
+  exerciseClockStatus.textContent = message || (exerciseTargetMs ? 'Sẵn sàng đếm ngược.' : 'Để trống để bấm giờ lên.');
+}
+
+function toggleExerciseClock() {
+  if (exerciseStartedAt !== null) {
+    exerciseElapsedMs = currentExerciseElapsed();
+    exerciseStartedAt = null;
+    clearInterval(exerciseTimerInterval);
+    exerciseTimerInterval = null;
+    exerciseTimerToggle.textContent = 'Tiếp tục';
+    exerciseClockStatus.textContent = 'Đã tạm dừng.';
+    renderExerciseClock();
+    return;
+  }
+  if (exerciseTimerFinished) resetExerciseClock();
+  exerciseStartedAt = performance.now();
+  exerciseTimerToggle.textContent = 'Tạm dừng';
+  exerciseClockStatus.textContent = exerciseTimerMode === 'rest' ? 'Đang nghỉ.' : (exerciseTargetMs ? 'Đang đếm ngược.' : 'Đang bấm giờ.');
+  exerciseTimerInterval = window.setInterval(renderExerciseClock, 200);
+  renderExerciseClock();
+}
+
+exerciseTimerToggle.addEventListener('click', toggleExerciseClock);
+document.querySelector('#exercise-timer-reset').addEventListener('click', () => resetExerciseClock('Đồng hồ đã đặt lại.'));
+exerciseTimerTarget.addEventListener('input', () => resetExerciseClock());
+document.querySelector('#exercise-rest').addEventListener('click', () => {
+  exerciseTimerTarget.value = '45';
+  resetExerciseClock('Đếm ngược thời gian nghỉ 45 giây.');
+  exerciseTimerMode = 'rest';
+  toggleExerciseClock();
+});
+
 document.querySelector('.exercise-list').parentElement.parentElement.addEventListener('click', event => {
   const button = event.target.closest('[data-exercise]');
   if (!button) return;
@@ -217,11 +298,21 @@ document.querySelector('.exercise-list').parentElement.parentElement.addEventLis
   image.src = `https://img.youtube.com/vi/${item.video}/hqdefault.jpg`;
   image.alt = `Khung hình minh họa: ${item.title}`;
   document.querySelector('#exercise-video').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${item.video}?start=${item.videoStart || 0}&end=${item.videoEnd || 30}&rel=0" title="Video hướng dẫn ${escapeHtml(item.title)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+  exerciseTimerTarget.value = item.timerSeconds ? String(item.timerSeconds) : '';
+  resetExerciseClock(item.timerSeconds ? 'Động tác này có sẵn thời lượng 45 giây.' : 'Để trống để bấm giờ lên, hoặc nhập mục tiêu đếm ngược.');
   exerciseDialog.showModal();
 });
 
 document.querySelector('.dialog-close').addEventListener('click', () => exerciseDialog.close());
-exerciseDialog.addEventListener('close', () => { document.querySelector('#exercise-video').innerHTML = ''; });
+exerciseDialog.addEventListener('close', () => {
+  if (exerciseStartedAt !== null) {
+    exerciseElapsedMs = currentExerciseElapsed();
+    exerciseStartedAt = null;
+  }
+  clearInterval(exerciseTimerInterval);
+  exerciseTimerInterval = null;
+  document.querySelector('#exercise-video').innerHTML = '';
+});
 exerciseDialog.addEventListener('click', event => { if (event.target === exerciseDialog) exerciseDialog.close(); });
 
 
@@ -273,4 +364,78 @@ quickNav.forEach(link => link.addEventListener('click', () => {
 }));
 
 selectSession('A');
+
+const workoutClock = document.querySelector('#workout-clock');
+const workoutClockStatus = document.querySelector('#workout-clock-status');
+const workoutToggle = document.querySelector('#workout-toggle');
+const workoutFinish = document.querySelector('#workout-finish');
+let workoutElapsedMs = 0;
+let workoutStartedAt = null;
+let workoutTimerInterval = null;
+let workoutFinished = false;
+
+function currentWorkoutElapsed() {
+  return workoutElapsedMs + (workoutStartedAt === null ? 0 : performance.now() - workoutStartedAt);
+}
+
+function renderWorkoutClock() { workoutClock.textContent = formatClock(currentWorkoutElapsed()); }
+
+function pauseWorkoutClock(statusMessage = 'Đã tạm dừng.') {
+  if (workoutStartedAt === null) return;
+  workoutElapsedMs = currentWorkoutElapsed();
+  workoutStartedAt = null;
+  clearInterval(workoutTimerInterval);
+  workoutTimerInterval = null;
+  workoutToggle.textContent = 'Tiếp tục';
+  workoutClockStatus.textContent = statusMessage;
+  renderWorkoutClock();
+}
+
+workoutToggle.addEventListener('click', () => {
+  if (workoutStartedAt !== null) {
+    pauseWorkoutClock();
+    return;
+  }
+  if (workoutFinished) return;
+  workoutStartedAt = performance.now();
+  workoutToggle.textContent = 'Tạm dừng';
+  workoutFinish.disabled = false;
+  workoutClockStatus.textContent = 'Đồng hồ đang chạy.';
+  workoutTimerInterval = window.setInterval(renderWorkoutClock, 250);
+  renderWorkoutClock();
+});
+
+workoutFinish.addEventListener('click', () => {
+  if (workoutStartedAt !== null) pauseWorkoutClock('Đã kết thúc buổi tập.');
+  if (!workoutElapsedMs) return;
+  workoutFinished = true;
+  workoutToggle.disabled = true;
+  const minutes = Math.max(1, Math.round(workoutElapsedMs / 60000));
+  form.elements.duration.value = minutes;
+  const activeSession = document.querySelector('.session-tab.is-active')?.dataset.session;
+  if (activeSession) form.elements.session.value = `Buổi ${activeSession}`;
+  workoutClockStatus.textContent = `Đã điền ${minutes} phút vào nhật ký. Kiểm tra rồi lưu buổi tập.`;
+  document.querySelector('#log-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+document.querySelector('#workout-reset').addEventListener('click', () => {
+  clearInterval(workoutTimerInterval);
+  workoutTimerInterval = null;
+  workoutElapsedMs = 0;
+  workoutStartedAt = null;
+  workoutFinished = false;
+  workoutClock.textContent = '00:00';
+  workoutToggle.disabled = false;
+  workoutToggle.textContent = 'Bắt đầu';
+  workoutFinish.disabled = true;
+  workoutClockStatus.textContent = 'Chưa bắt đầu';
+});
+
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) {
+    renderWorkoutClock();
+    if (exerciseDialog.open) renderExerciseClock();
+  }
+});
+
 
