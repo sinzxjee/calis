@@ -16,10 +16,10 @@ Mở http://127.0.0.1:5000. Nhật ký được lưu trong bộ nhớ cục bộ
 
 ## GitHub Pages
 
-Workflow `.github/workflows/pages.yml` dựng website tĩnh từ `templates/index.html` và `static/`, rồi triển khai khi có push lên `main`. Trong repository settings, chọn **Settings → Pages → Build and deployment → Source: GitHub Actions**. Sau lần triển khai đầu tiên, website có tại https://sinzxjee.github.io/calis/.
+GitHub Pages phục vụ website tĩnh trực tiếp từ thư mục gốc của nhánh `main`. Trong repository settings, chọn **Settings → Pages → Build and deployment → Source: Deploy from a branch**, sau đó chọn nhánh `main` và thư mục `/(root)`. Chạy `py build_pages.py` để đồng bộ `index.html` từ `templates/index.html`; thư mục `static/` được dùng trực tiếp. Sau khi push, GitHub tự triển khai tại https://sinzxjee.github.io/calis/.
 
-Để dựng bản tĩnh cục bộ, chạy `py build_pages.py`; thư mục `_site/` được tạo để xem thử hoặc dùng làm artifact.
+Để dựng bản tĩnh cục bộ, chạy `py build_pages.py`; lệnh cập nhật `index.html` ở root cho Pages và tạo `_site/` để xem thử.
 
 ## Cấu trúc
 
-`app.py` cung cấp máy chủ Flask tùy chọn; `templates/` chứa HTML nguồn; `static/` chứa CSS và JavaScript; `build_pages.py` tạo bản tĩnh cho Pages. `workouts.json` và `_site/` là dữ liệu/build output cục bộ, không đưa lên Git.
+`app.py` cung cấp máy chủ Flask tùy chọn; `templates/` chứa HTML nguồn; `static/` chứa CSS và JavaScript; `build_pages.py` tạo `index.html` và bản preview `_site/`. `workouts.json` và `_site/` là dữ liệu/build output cục bộ, không đưa lên Git.

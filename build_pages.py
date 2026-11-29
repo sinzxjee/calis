@@ -19,6 +19,9 @@ def build(output: Path) -> None:
 
     output.mkdir(parents=True, exist_ok=True)
     (output / "index.html").write_text(template, encoding="utf-8")
+    if output == ROOT / "_site":
+        (ROOT / "index.html").write_text(template, encoding="utf-8")
+        (ROOT / ".nojekyll").write_text("", encoding="utf-8")
     static_output = output / "static"
     shutil.copytree(ROOT / "static", static_output, dirs_exist_ok=True)
     (output / ".nojekyll").write_text("", encoding="utf-8")
